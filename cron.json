@@ -1,0 +1,9 @@
+{
+  "jobs": [
+    { "command": "0 4 * * * /app/src/tools/jobs/demarchesSimplifiees.sh" },
+    { "command": "0 2 * * * /app/src/tools/jobs/deleteMiseEnRelation.sh" },
+    { "command": "0 * * * * /app/src/tools/jobs/onboardingStructure.sh" },
+    { "command": "0 9 * * * /app/src/tools/jobs/notifications.sh" },
+    { "command": "0 1 * * * /app/src/tools/jobs/exports-sit.sh" }
+  ]
+}
