@@ -116,7 +116,7 @@ export default class Users extends Service {
       throw new Error('My first Sentry error!');
     });
 
-    // Monitoring clever
+    // Route de supervision (health check)
     app.get('/', (req, res) => {
       res.sendStatus(200);
     });
