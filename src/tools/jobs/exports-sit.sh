@@ -1,6 +1,6 @@
 #!/bin/bash -l
 
-cd ${APP_HOME}
+cd "${APP_HOME:-/app}"
 
 if [ "$ENABLE_EXPORT_TERRITORIAL" != "true" ]; then
   echo "Export (fiches territoriales) désactivé (ENABLE_EXPORT_TERRITORIAL != true)\n"
@@ -8,9 +8,9 @@ if [ "$ENABLE_EXPORT_TERRITORIAL" != "true" ]; then
 fi
 
 echo "Exports fichier conseillers (fiches territoriales): START\n"
-node_modules/.bin/ts-node src/tools/populate/conseillers-sit.ts
+node dist/tools/populate/conseillers-sit.js
 echo "Exports fichiers conseillers (fiches territoriales): END\n"
 
 echo "Exports fichiers structures (fiches territoriales): START\n"
-node_modules/.bin/ts-node src/tools/populate/structures-sit.ts
+node dist/tools/populate/structures-sit.js
 echo "Exports fichiers structures (fiches territoriales): END\n"

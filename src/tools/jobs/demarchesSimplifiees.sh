@@ -1,9 +1,9 @@
 #!/bin/bash -l
 
-cd ${APP_HOME}
+cd "${APP_HOME:-/app}"
 
 echo "Récupération des dossiers démarche simplifiée: START\n"
-node_modules/.bin/ts-node src/tools/demarchesSimplifiees/reconventionnement.ts
-node_modules/.bin/ts-node src/tools/demarchesSimplifiees/conventionnement.ts
-node_modules/.bin/ts-node src/tools/demarchesSimplifiees/demandesCoordinateur.ts
+node dist/tools/demarchesSimplifiees/reconventionnement.js
+node dist/tools/demarchesSimplifiees/conventionnement.js
+node dist/tools/demarchesSimplifiees/demandesCoordinateur.js
 echo "Récupération des dossiers démarche simplifiée: END\n"
