@@ -16,6 +16,7 @@ import {
   IContratPourRelance,
   IRelanceAEnvoyer,
   JOURS_APRES_FIN,
+  JOURS_AVANT_FIN,
   selectionnerRelancesFinContrat,
 } from './selectionnerRelancesFinContrat';
 
@@ -70,18 +71,22 @@ execute(
     const prefixe = `Relance fin de contrat${simulation ? ' (simulation)' : ''}`;
     const aujourdhui = new Date();
 
-    // Début de fenêtre en journée entière, avancé d'un jour pour absorber le décalage entre l'heure
-    // du serveur et l'heure de Paris : le filtrage exact au jour près est fait par la sélection.
-    // Pas de borne de fin : un contrat plus récent, même hors fenêtre, doit être lu
-    // pour ne garder que le dernier contrat de chaque conseiller
+    // Contrats qui se terminent entre il y a 3 jours et dans 31 jours : 1 jour de marge de chaque côté
+    // pour le décalage UTC / heure de Paris, le tri exact au jour près est fait par la sélection
     const debutFenetre = new Date(aujourdhui);
     debutFenetre.setDate(debutFenetre.getDate() - (JOURS_APRES_FIN + 1));
     debutFenetre.setHours(0, 0, 0, 0);
+    const finFenetre = new Date(aujourdhui);
+    finFenetre.setDate(finFenetre.getDate() + (JOURS_AVANT_FIN + 1));
+    finFenetre.setHours(23, 59, 59, 999);
 
     const contratsFinalises: IMiseEnRelationLue[] = await app
       .service(service.misesEnRelation)
       .Model.find(
-        { statut: 'finalisee', dateFinDeContrat: { $gte: debutFenetre } },
+        {
+          statut: 'finalisee',
+          dateFinDeContrat: { $gte: debutFenetre, $lte: finFenetre },
+        },
         {
           conseiller: 1,
           'conseillerObj.email': 1,
