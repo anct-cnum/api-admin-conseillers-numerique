@@ -4,6 +4,7 @@
     { "command": "0 2 * * * /app/src/tools/jobs/deleteMiseEnRelation.sh" },
     { "command": "0 * * * * /app/src/tools/jobs/onboardingStructure.sh" },
     { "command": "0 9 * * * /app/src/tools/jobs/notifications.sh" },
+    { "command": "30 9 * * * /app/src/tools/jobs/relanceFinContrat.sh" },
     { "command": "0 1 * * * /app/src/tools/jobs/exports-sit.sh" }
   ]
 }

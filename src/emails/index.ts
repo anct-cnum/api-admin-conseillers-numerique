@@ -1,6 +1,8 @@
 import creationCompteCandidat from './candidats/creationCompteCandidat';
 import creationCompteConseiller from './conseillers/creationCompteConseiller';
 import relanceCreationCompteConseiller from './conseillers/relanceCreationCompteConseiller';
+import relanceFinContratJ30 from './conseillers/relanceFinContratJ30';
+import relanceFinContratJ0 from './conseillers/relanceFinContratJ0';
 import invitationActiveCompte from './invitations/invitationActiveCompte';
 import invitationMultiRoleCompte from './invitations/invitationMultiRoleCompte';
 import conseillerRuptureStructure from './structures/conseillerRuptureStructure';
@@ -26,6 +28,8 @@ export {
   creationCompteCandidat,
   creationCompteConseiller,
   relanceCreationCompteConseiller,
+  relanceFinContratJ30,
+  relanceFinContratJ0,
   invitationActiveCompte,
   invitationMultiRoleCompte,
   conseillerRuptureStructure,

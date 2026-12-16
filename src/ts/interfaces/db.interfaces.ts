@@ -120,7 +120,26 @@ export interface IMisesEnRelation {
   banniereRefusRecrutement: boolean | undefined;
 
   phaseConventionnement: string | undefined;
+
+  relanceFinContrat: IRelanceFinContrat | undefined;
 }
+
+export type TypeRelanceFinContrat = 'j30' | 'j0';
+
+export type CanalRelanceFinContrat = 'pro' | 'perso';
+
+export interface IEnvoiRelanceFinContrat {
+  envoyeLe: Date;
+  dateFinDeContrat: Date;
+}
+
+export type IRelanceFinContrat = Partial<
+  Record<
+    TypeRelanceFinContrat,
+    Partial<Record<CanalRelanceFinContrat, IEnvoiRelanceFinContrat>>
+  >
+>;
+
 export interface IConseillers {
   _id: ObjectId;
 
