@@ -6,6 +6,6 @@ export default function (app: Application, mailer: Mailer) {
     type: 'j0',
     templateName: 'relanceFinContratJ0',
     templateDir: __dirname,
-    subject: 'Conseiller numérique : votre contrat est arrivé à son terme.',
+    subject: 'Conseiller numérique : votre contrat est arrivé à terme.',
   });
 }
