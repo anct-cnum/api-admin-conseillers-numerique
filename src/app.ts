@@ -67,6 +67,12 @@ if (process.env.NODE_ENV === 'production') {
   app.use(express.static(path.join(__dirname, 'public')));
 }
 
+app.get('/.well-known/security.txt', (_req, res) => {
+  res
+    .type('text/plain')
+    .sendFile(path.join(__dirname, '../public/.well-known/security.txt'));
+});
+
 // Set up Plugins and providers
 app.configure(express.rest());
 app.configure(socketio());
