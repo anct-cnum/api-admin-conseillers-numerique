@@ -183,6 +183,7 @@ async function retournerDesConseillersRecrutesParOrdreCroissant(
         from: 'conseillers',
         foreignField: '_id',
         as: 'subordonnes',
+        pipeline: [{ $sort: { idPG: 1 } }, { $project: { _id: 0, idPG: 1 } }],
       },
     },
     {

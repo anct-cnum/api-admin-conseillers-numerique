@@ -1,6 +1,7 @@
 import { Application } from '@feathersjs/express';
 import { Response } from 'express';
 import { DBRef, ObjectId } from 'mongodb';
+import { getDatabaseName } from '../../../utils';
 import { IRequest } from '../../../ts/interfaces/global.interfaces';
 import { action, ressource } from '../../../helpers/accessControl/accessList';
 import service from '../../../helpers/services';
@@ -59,7 +60,7 @@ const preSelectionnerCandidat =
           return;
         }
         const connect = app.get('mongodb');
-        const database = connect.substr(connect.lastIndexOf('/') + 1);
+        const database = getDatabaseName(connect);
         Object.assign(objMiseEnRelation, {
           conseiller: new DBRef('conseillers', conseiller._id, database),
           structure: new DBRef('structures', structure._id, database),

@@ -33,6 +33,7 @@ const getStructuresIds = async (page, limit, ability, read, app) =>
     .find({
       statut: 'VALIDATION_COSELEC',
     })
+    .sort({ _id: 1 })
     .skip(page)
     .limit(limit);
 

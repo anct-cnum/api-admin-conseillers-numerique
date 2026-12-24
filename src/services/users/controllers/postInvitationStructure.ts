@@ -7,7 +7,11 @@ import { IRequest } from '../../../ts/interfaces/global.interfaces';
 import { validationEmail } from '../../../schemas/users.schemas';
 import mailer from '../../../mailer';
 import { IUser } from '../../../ts/interfaces/db.interfaces';
-import { deleteRoleUser, deleteUser } from '../../../utils/index';
+import {
+  deleteRoleUser,
+  deleteUser,
+  getDatabaseName,
+} from '../../../utils/index';
 import {
   envoiEmailInformationValidationCoselec,
   envoiEmailInvit,
@@ -46,7 +50,7 @@ const postInvitationStructure =
         return;
       }
       const connect = app.get('mongodb');
-      const database = connect.substr(connect.lastIndexOf('/') + 1);
+      const database = getDatabaseName(connect);
       // Pas d'access control car on controle si l'email n'existe pas déjà en base
       const existedUser = await app
         .service(service.users)

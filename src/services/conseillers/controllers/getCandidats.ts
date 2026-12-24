@@ -82,6 +82,7 @@ const getCandidatsAvecFiltre =
           cv: 1,
         },
       },
+      { $sort: { _id: 1 } },
       {
         $skip: Number(skip) > 0 ? (Number(skip) - 1) * Number(limit) : 0,
       },

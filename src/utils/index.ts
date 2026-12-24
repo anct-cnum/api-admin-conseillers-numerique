@@ -161,6 +161,15 @@ const formatDateGMT = (date: Date) => {
   return new Date(date.getTime() + offsetTimezone);
 };
 
+/**
+ * Nom de la base de données à partir de l'URI de connexion,
+ * sans les paramètres éventuels (?replicaSet=...&authSource=...)
+ */
+const getDatabaseName = (uri: string): string => {
+  const uriSansParametres = uri.split('?')[0];
+  return uriSansParametres.substring(uriSansParametres.lastIndexOf('/') + 1);
+};
+
 export {
   getCoselecPositif,
   getCoselecConventionnement,
@@ -174,4 +183,5 @@ export {
   formatDateGMT,
   getTimestampByDate,
   getCoselecLabel,
+  getDatabaseName,
 };

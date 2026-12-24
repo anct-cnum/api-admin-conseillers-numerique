@@ -4,6 +4,7 @@
 
 import { program } from 'commander';
 import { ObjectId, DBRef } from 'mongodb';
+import { getDatabaseName } from '../../utils';
 import execute from '../utils';
 import service from '../../helpers/services';
 import { IStructures, IUser } from '../../ts/interfaces/db.interfaces';
@@ -59,7 +60,7 @@ execute(__filename, async ({ app, logger, exit }) => {
   }
 
   const connect = app.get('mongodb');
-  const database = connect.substr(connect.lastIndexOf('/') + 1);
+  const database = getDatabaseName(connect);
   const queryUpd = {
     $push: {
       roles: 'structure',

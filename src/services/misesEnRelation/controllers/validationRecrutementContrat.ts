@@ -5,7 +5,7 @@ import bcrypt from 'bcrypt';
 import { IRequest } from '../../../ts/interfaces/global.interfaces';
 import { action, ressource } from '../../../helpers/accessControl/accessList';
 import service from '../../../helpers/services';
-import { getCoselec } from '../../../utils';
+import { getCoselec, getDatabaseName } from '../../../utils';
 import { IUser } from '../../../ts/interfaces/db.interfaces';
 import { countConseillersRecrutees } from '../misesEnRelation.repository';
 import { PhaseConventionnement } from '../../../ts/enum';
@@ -27,7 +27,7 @@ const validationRecrutementContrat =
     }
     let user: IUser | null = null;
     const connect = app.get('mongodb');
-    const database = connect.substr(connect.lastIndexOf('/') + 1);
+    const database = getDatabaseName(connect);
     try {
       const miseEnRelationVerif = await app
         .service(service.misesEnRelation)

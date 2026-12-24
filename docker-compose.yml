@@ -1,6 +1,6 @@
 services:
   mongodb_dev:
-    image: mongo:4.0.3
+    image: mongo:8.0
     container_name: admin_conseiller_numerique_dev
     environment:
       - MONGO_INITDB_ROOT_USERNAME=admin
@@ -10,14 +10,14 @@ services:
         published: 27017
     volumes:
       - type: volume
-        source: mongodb_data_dev
+        source: mongodb_data_dev_v8
         target: /data/db
       - type: volume
-        source: mongodb_data_config_dev
+        source: mongodb_data_config_dev_v8
         target: /data/configdb
 
   mongodb_test:
-    image: mongo:4.0.3
+    image: mongo:8.0
     container_name: admin_conseiller_numerique_test
     environment:
       - MONGO_INITDB_ROOT_USERNAME=admin
@@ -27,14 +27,14 @@ services:
         published: 27018
     volumes:
       - type: volume
-        source: mongodb_data_test
+        source: mongodb_data_test_v8
         target: /data/db
       - type: volume
-        source: mongodb_data_config_test
+        source: mongodb_data_config_test_v8
         target: /data/configdb
 
 volumes:
-  mongodb_data_dev:
-  mongodb_data_config_dev:
-  mongodb_data_test:
-  mongodb_data_config_test:
+  mongodb_data_dev_v8:
+  mongodb_data_config_dev_v8:
+  mongodb_data_test_v8:
+  mongodb_data_config_test_v8:

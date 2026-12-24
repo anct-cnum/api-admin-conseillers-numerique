@@ -39,6 +39,7 @@ const getMisesEnRelationARenouveller =
               miseEnRelationConventionnement: { $exists: false },
             },
           },
+          { $sort: { _id: 1 } },
           {
             $group: {
               _id: '$conseillerObj',

@@ -2,6 +2,7 @@ import jwt from 'jsonwebtoken';
 import { DBRef, ObjectId } from 'mongodb';
 import { Application, authenticate } from '@feathersjs/express';
 import { Response, NextFunction } from 'express';
+import { getDatabaseName } from '../utils';
 import { IRequest } from '../ts/interfaces/global.interfaces';
 import { IUser } from '../ts/interfaces/db.interfaces';
 
@@ -36,7 +37,7 @@ const authenticateMode =
           (err, userDecoded: IUser) => {
             if (err) res.status(403).json('Jeton invalide');
             const connect = app.get('mongodb');
-            const database = connect.substr(connect.lastIndexOf('/') + 1);
+            const database = getDatabaseName(connect);
             if (userDecoded.entity) {
               req.user = {
                 ...userDecoded,
