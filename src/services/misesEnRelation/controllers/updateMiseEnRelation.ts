@@ -31,10 +31,14 @@ const updateMiseEnRelation =
         .service(service.misesEnRelation)
         .Model.accessibleBy(req.ability, action.read)
         .findOne({ _id: new ObjectId(filter._id) });
+      if (!miseEnRelationVerif) {
+        res.status(404).json({ message: "La mise en relation n'existe pas" });
+        return;
+      }
       const structure = await app
         .service(service.structures)
         .Model.accessibleBy(req.ability, action.read)
-        .findOne();
+        .findOne({ _id: miseEnRelationVerif.structure.oid });
       if (!structure) {
         res.status(403).json({ message: "La structure n'existe pas" });
         return;
